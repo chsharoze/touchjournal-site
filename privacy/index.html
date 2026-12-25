@@ -11,179 +11,239 @@
 <meta property="og:url" content="https://touchjournal.com/privacy/">
 <meta property="og:type" content="website">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0b6b50">
+<meta name="theme-color" content="#09201a">
 <style>
-@font-face {
-  font-family: "Schibsted Grotesk";
-  src: url("/assets/schibsted-grotesk.woff2") format("woff2");
-  font-weight: 400 800;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/assets/plex-mono.woff2") format("woff2");
-  font-display: swap;
-}
+@font-face { font-family: "Schibsted Grotesk"; src: url("/assets/schibsted-grotesk.woff2") format("woff2"); font-weight: 400 800; font-display: swap }
+@font-face { font-family: "DM Serif Display"; src: url("/assets/dm-serif-regular.woff2") format("woff2"); font-display: swap }
+@font-face { font-family: "DM Serif Display"; src: url("/assets/dm-serif-italic.woff2") format("woff2"); font-style: italic; font-display: swap }
+@font-face { font-family: "IBM Plex Mono"; src: url("/assets/plex-mono.woff2") format("woff2"); font-display: swap }
 :root {
-  --ink: #14211d;
-  --secondary: #50605a;
-  --paper: #ffffff;
-  --quiet: #f3f6f5;
-  --rule: #d9e1de;
-  --accent: #0b6b50;
-  --hover: #08543f;
-  --tint: #e4f1ec;
+  --ink: #14211d; --secondary: #50605a; --paper: #fff; --quiet: #f1f5f3; --rule: #d9e1de;
+  --accent: #0b6b50; --hover: #08543f; --tint: #dff0e8;
+  --deep: #09201a; --deep-2: #12352b; --deep-rule: #24483d; --on-deep: #eff7f3; --soft: #abc4ba; --mint: #82e2b8;
+  --serif: "DM Serif Display", Georgia, serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
   --line: 1px solid var(--rule);
-  scroll-padding-block: 20px calc(20px + var(--banner, 0px));
+  scroll-padding-block: 24px calc(24px + var(--banner, 0px));
 }
 * { box-sizing: border-box }
-body {
-  margin: 0;
-  padding-bottom: var(--banner, 0px);
-  font: 17px/1.6 "Schibsted Grotesk", system-ui, sans-serif;
-  color: var(--ink);
-  background: var(--paper);
-  overflow-wrap: anywhere;
-}
-.wrap { width: min(1080px, 100% - 48px); margin-inline: auto }
+body { margin: 0; padding-bottom: var(--banner, 0px); font: 17px/1.6 "Schibsted Grotesk", system-ui, sans-serif; color: var(--ink); background: var(--paper); overflow-wrap: anywhere }
+.wrap { width: min(1160px, 100% - 56px); margin-inline: auto }
 a, button { color: var(--accent); text-underline-offset: .2em }
 a:hover, button:hover { color: var(--hover) }
-button { font: inherit; cursor: pointer; background: none; border: none; padding: 0; min-height: 44px; text-decoration: underline }
+button { font: inherit; cursor: pointer; background: none; border: 0; padding: 0; min-height: 44px; text-decoration: underline }
 :focus-visible, .consent:focus { outline: 3px solid var(--accent); outline-offset: 4px }
+.deep { background: var(--deep); color: var(--on-deep) }
+.deep a, .deep button { color: var(--on-deep) }
+.deep a:hover, .deep button:hover { color: var(--mint) }
+.deep :focus-visible { outline-color: var(--mint) }
 .skip { position: absolute; left: 12px; top: -100vh; padding: 10px; background: var(--paper); z-index: 2 }
 .skip:focus { top: 10px }
-header { border-bottom: var(--line) }
-.bar, .brand, header nav, .actions, .links, .foot, .choices {
-  display: flex; align-items: center; flex-wrap: wrap; gap: 12px 26px;
-}
-.bar, .foot { justify-content: space-between }
-.bar { padding-block: 18px }
-header a { display: flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--ink) }
-.brand { gap: 10px; font-weight: 700; font-size: 22px; letter-spacing: -.045em }
-header nav, .actions { font-size: 16px; font-weight: 600 }
-[aria-current] { text-decoration: underline; color: var(--accent) }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 44px; padding: 10px 19px; border-radius: 7px;
-  text-decoration: none; font-weight: 600; line-height: 1.4;
-  background: var(--accent); color: var(--paper);
-}
-.btn:hover { background: var(--hover); color: var(--paper) }
-h1, h2, h3, p, figure, ul, ol { margin: 0 }
-h1, h2, h3 { text-wrap: balance; line-height: 1.18; letter-spacing: -.035em }
-h1 { font-size: clamp(36px, 4.6vw, 52px); line-height: 1.08; letter-spacing: -.05em; font-weight: 700 }
-h2 { font-size: clamp(27px, 3vw, 34px); margin-bottom: 22px }
-h3 { font-size: 21px; letter-spacing: -.025em; margin-bottom: 9px }
+h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0 }
+h1, h2 { font-family: var(--serif); font-weight: 400; text-wrap: balance; letter-spacing: -.012em }
+h1 { font-size: clamp(42px, 5.9vw, 76px); line-height: 1.03 }
+h1 em { color: var(--mint) }
+h2 { font-size: clamp(32px, 3.9vw, 48px); line-height: 1.1 }
+h3 { font-size: 22px; line-height: 1.25; letter-spacing: -.02em; font-weight: 650 }
 p + p, ul + p, ol + p, table + p, p + ul, p + ol { margin-top: 16px }
 ul, ol { padding-left: 1.4em }
 li + li { margin-top: 10px }
 li::marker { color: var(--accent) }
-.lead { font-size: 19px; margin-top: 22px; color: var(--secondary) }
-.hero { display: grid; grid-template-columns: 1fr 1.06fr; align-items: center; gap: 5%; padding-block: 76px 68px }
-.actions { margin-top: 30px }
-.actions .btn { padding: 14px 22px }
-.note, figcaption, .updated { font-size: 14px; color: var(--secondary); margin-top: 12px }
-.note a { white-space: nowrap }
-.ledger {
-  border: var(--line); border-radius: 10px; position: relative;
-  box-shadow: 0 6px 18px rgb(20 33 29 / 6%);
-  --margin: 126px;
-}
+.bar, .brand, header nav, .actions, .links, .foot, .choices { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 28px }
+.bar, .foot { justify-content: space-between }
+.bar { padding-block: 18px }
+header a { display: flex; align-items: center; min-height: 44px; text-decoration: none }
+.brand { gap: 11px; font-weight: 700; font-size: 21px; letter-spacing: -.035em }
+header nav, .actions { font-size: 16px; font-weight: 600 }
+header [aria-current] { color: var(--mint) }
+.btn, .deep .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 650; line-height: 1.4; background: var(--accent); color: var(--paper) }
+.btn:hover { background: var(--hover); color: var(--paper) }
+.deep .btn { background: var(--mint); color: var(--deep) }
+.deep .btn:hover { background: #b3f0d4; color: var(--deep) }
+.actions .btn { padding: 15px 26px }
+.lead { font-size: 20px; line-height: 1.55; max-width: 38em }
+.deep .lead, .deep .note, .deep figcaption, .deep .updated { color: var(--soft) }
+.note, figcaption, .updated { font-size: 14px; color: var(--secondary); margin-top: 14px }
+
+/* Home hero: a property that is overwritten, and a journal that is not */
+.hero { background: radial-gradient(52% 58% at 84% 62%, #1c5b47 0, transparent 100%) var(--deep) }
+.hero .wrap { display: grid; grid-template-columns: 1.04fr 1fr; align-items: center; gap: 72px; padding-block: 76px 96px }
+.hero .lead { margin-top: 26px }
+.hero .actions { margin-top: 34px }
+.hero .note a { white-space: nowrap }
+.prop { border: 1px solid var(--deep-rule); background: rgb(9 32 26 / 72%); border-radius: 12px; padding: 16px 20px 18px; margin-right: 56px }
+.prop p { font-size: 15px; font-weight: 600 }
+.prop p span { font-weight: 400; color: var(--soft) }
+.prop dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 18px; margin-top: 10px; font: 14px/1.6 var(--mono) }
+.prop dt { color: var(--soft) }
+.prop dd { color: var(--mint); overflow: hidden }
+.prop dd span { display: inline-block }
+.ledger { position: relative; background: var(--paper); color: var(--ink); border-radius: 12px; margin: 16px 0 0 0; box-shadow: 0 28px 60px rgb(0 0 0 / 34%); --margin: 124px }
 .ledger::before { content: ""; position: absolute; inset: 0 auto 0 var(--margin); width: 1px; background: #d98a80 }
-.ledger h2 {
-  margin: 0; padding: 17px 18px 17px calc(var(--margin) + 20px);
-  font-size: 18px; letter-spacing: -.02em; background: var(--quiet); border-radius: 10px 10px 0 0;
-}
-.ledger ol { list-style: none; padding: 0 }
-.ledger li { margin: 0; border-top: var(--line); display: grid; grid-template-columns: var(--margin) 1fr; padding-block: 14px }
+.ledger > p { padding: 15px 18px 14px calc(var(--margin) + 20px); font-size: 15px; font-weight: 600 }
+.ledger > p span { font-weight: 400; color: var(--secondary) }
+.ledger ol { list-style: none; padding: 0; margin: 0 }
+.ledger li { margin: 0; border-top: var(--line); display: grid; grid-template-columns: var(--margin) 1fr; padding-block: 12px }
 .ledger li div { padding-inline: 20px 12px }
-.ledger time, .ledger code { font: 14px/1.6 "IBM Plex Mono", monospace }
+.ledger time, .ledger code { font: 14px/1.6 var(--mono) }
 .ledger time { text-align: center; padding-top: 3px; color: var(--secondary) }
-.ledger code { display: block; color: var(--accent); margin-block: 2px }
+.ledger code { display: block; color: var(--accent) }
 .ledger small { display: block; color: var(--secondary); font-size: 14px }
-figcaption { text-align: left }
-section { border-top: var(--line); padding-block: 56px }
-.features { display: grid; grid-template-columns: 1fr 1fr; column-gap: 6%; list-style: none; padding: 0 }
-.features li { margin: 0; padding-top: 14px }
-.features li:nth-child(n+3) { border-top: var(--line); margin-top: 28px; padding-top: 28px }
-.features p { color: var(--secondary) }
-.read, section > p, section > ul:not(.features) { max-width: 720px }
-.preview { margin: 40px 0 0 }
-.preview img { width: 100%; height: auto; display: block; border: var(--line); border-radius: 8px }
-#requirements + ul li + li { margin-top: 20px }
-.read { padding-block: 64px }
-.read section { padding-block: 36px }
-.read section:first-of-type { margin-top: 40px }
-.read section:last-child { padding-bottom: 0 }
-.read h3:not(:first-child) { margin-top: 30px }
-.contents { margin-top: 30px; background: var(--quiet); padding: 22px 26px; border-radius: 8px }
-.contents ul { list-style: none; padding: 0; columns: 2; column-gap: 24px }
-.contents li { margin: 0; padding: 4px 0; break-inside: avoid }
-.read code { font: inherit; background: var(--tint); padding-inline: 3px }
+.pre .ledger li, .pre .prop dl { opacity: 0 }
+
+.band { padding-block: 104px }
+.band.quiet { background: var(--quiet) }
+.panels { list-style: none; padding: 0; margin-top: 48px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px }
+.panels > li { margin: 0; border-radius: 16px; background: var(--quiet); padding: 34px; grid-column: span 5; display: flex; flex-direction: column; gap: 30px; justify-content: space-between }
+.panels > li:nth-child(4n+2), .panels > li:nth-child(4n+3) { grid-column: span 7 }
+.panels > li.deep { background: var(--deep) }
+.panels h3 + p { margin-top: 10px; color: var(--secondary); max-width: 34em }
+.panels .deep h3 + p { color: var(--soft) }
+.show { background: var(--paper); border-radius: 10px; padding: 18px 20px; font-size: 15px; line-height: 1.5 }
+.show ul { list-style: none; padding: 0 }
+.values { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 6px 20px }
+.values b, .values li { display: block }
+.values li { margin: 6px 0 0; font: 14px/1.7 var(--mono); color: var(--accent) }
+.values .off { color: var(--secondary); text-decoration: line-through }
+.url { background: var(--deep-2); font: 15px/1.9 var(--mono); color: var(--soft) }
+.url span { display: block }
+.url b { font-weight: 400; color: var(--mint) }
+.url p { border-top: 1px solid var(--deep-rule); margin-top: 12px; padding-top: 10px; font: 15px/1.5 "Schibsted Grotesk", sans-serif }
+.url p b { color: var(--on-deep); font-weight: 600 }
+.forms li { margin: 0; display: flex; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap; padding-block: 9px }
+.forms li + li { border-top: var(--line) }
+.forms span { color: var(--secondary) }
+.forms .ok { color: var(--accent); font-weight: 600 }
+.record dl { margin-top: 14px; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 14px 24px }
+.record p { font-weight: 650 }
+.record p code { display: block; font: 14px/1.6 var(--mono); color: var(--accent) }
+.record dt { color: var(--secondary); font-size: 14px }
+.record dd { font-weight: 600 }
+.shot { margin-top: 20px }
+.shot img { width: 100%; height: auto; display: block; border: var(--line); border-radius: 16px }
+
+.split { display: grid; grid-template-columns: 5fr 7.4fr; gap: 64px; align-items: start }
+.split h2 + p { margin-top: 22px }
+.results { background: var(--paper); border-radius: 14px; padding: 10px 26px }
+.results table { margin: 0; font-size: 16px }
+.results th, .results td { background: none; padding: 18px 10px; width: auto }
+.results tr:last-child td, .results tr:last-child th { border: 0 }
+.results tbody th { font-weight: 600; padding-left: 0 }
+.results tbody code { display: block; white-space: nowrap; font: 13.5px/1.6 var(--mono); color: var(--accent); font-weight: 400 }
+.results thead th { font-size: 14px; color: var(--secondary); font-weight: 400 }
+.results thead th:first-child { padding-left: 0 }
+.results th:not(:first-child), .results td { text-align: right; white-space: nowrap }
+.who { font: 400 clamp(27px, 3.1vw, 39px)/1.28 var(--serif); max-width: 24em; text-wrap: pretty }
+.band.for { padding-bottom: 0 }
+.for h2 { font: 650 22px/1.25 "Schibsted Grotesk", sans-serif; letter-spacing: -.02em; color: var(--accent); margin-bottom: 14px }
+.needs { list-style: none; padding: 0 }
+.needs li { margin: 0; padding-block: 20px; border-top: var(--line) }
+.needs li:last-child { border-bottom: var(--line) }
+.needs strong { display: block; font-size: 19px; letter-spacing: -.015em }
+.close { background: radial-gradient(50% 130% at 88% 100%, #1c5b47 0, transparent 70%) var(--deep) }
+.close .wrap { padding-block: 92px }
+.close .actions { margin-top: 30px }
+
+/* Text pages */
+.top { background: radial-gradient(45% 150% at 92% 100%, #174c3b 0, transparent 70%) var(--deep) }
+.top .wrap { padding-block: 64px 68px }
+.top h1 { font-size: clamp(42px, 5.2vw, 64px) }
+.top .lead { margin-top: 18px }
+.top .actions { margin-top: 26px }
+.page { display: grid; grid-template-columns: minmax(0, 720px) 1fr; gap: 96px; padding-block: 24px 88px }
+.page section { padding-block: 44px }
+.page section + section { border-top: var(--line) }
+.page h2 { font-size: clamp(28px, 2.9vw, 36px); margin-bottom: 18px }
+.page h3 { font-size: 20px; margin: 30px 0 8px }
+.page h2 + h3 { margin-top: 0 }
+.page code { font: 15px/1.6 var(--mono); background: var(--tint); border-radius: 3px; padding-inline: 4px }
+.page .shot { margin-top: 26px }
+.page .shot img { border-radius: 10px }
+.contents { order: 2; align-self: start; position: sticky; top: 0; padding-top: 48px; font-size: 16px }
+.contents p { font-weight: 650 }
+.contents ul { list-style: none; padding: 0; margin-top: 10px; border-left: 1px solid #d98a80 }
+.contents li { margin: 0 }
+.contents a { display: block; padding: 5px 0 5px 18px; text-decoration: none; color: var(--secondary) }
+.contents a:hover { color: var(--accent); text-decoration: underline }
 table { width: 100%; border-collapse: collapse; text-align: left; font-size: 16px; margin-top: 24px }
 th, td { padding: 14px 12px; border-bottom: var(--line); vertical-align: top }
 th { background: var(--quiet) }
 td:first-child { width: 52% }
 .triple td:first-child { width: 24% }
 .triple td:last-child { width: 26% }
-footer { border-top: var(--line); background: var(--quiet); color: var(--secondary); font-size: 15px; padding-block: 30px 40px }
-footer .links { gap: 0 20px }
-footer a { display: inline-flex; align-items: center; min-height: 44px }
-.legal { margin-top: 16px; font-size: 14px }
-.consent { position: fixed; inset: auto 0 0; z-index: 1; background: var(--quiet); border-top: var(--line); max-height: 55vh; overflow: auto }
+
+footer { font-size: 15px; padding-block: 34px 44px; border-top: 1px solid var(--deep-rule) }
+footer .links { gap: 0 22px }
+footer nav a { display: inline-flex; align-items: center; min-height: 44px }
+.legal { margin-top: 16px; font-size: 14px; color: var(--soft) }
+.consent { position: fixed; inset: auto 0 0; z-index: 1; background: var(--paper); border-top: var(--line); box-shadow: 0 -10px 30px rgb(9 32 26 / 14%); max-height: 55vh; overflow: auto }
 .consent:focus { outline-offset: -3px }
 .consent .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px 40px; padding-block: 20px; font-size: 15px }
 .choices { gap: 12px; flex-wrap: nowrap }
 .choices button { min-width: 108px; flex: 1 }
 @media (max-width: 1020px) {
-  .hero { grid-template-columns: 1fr; gap: 38px; max-width: 720px; padding-block: 52px }
+  .hero .wrap, .split { grid-template-columns: 1fr; gap: 48px }
+  .panels > li:nth-child(n) { grid-column: 1 / -1 }
+  .page { grid-template-columns: minmax(0, 720px); gap: 0 }
+  .contents { order: 0; position: static; padding-top: 28px }
 }
 @media (max-width: 760px) {
-  .features { display: block }
-  .features li + li { border-top: var(--line); margin-top: 22px; padding-top: 22px }
   .consent .wrap { display: block; padding-block: 14px; font-size: 14px }
   .choices { margin-top: 12px }
-  .contents ul { columns: 1 }
 }
 @media (max-width: 640px) {
-  .wrap { width: calc(100% - 36px) }
-  .bar { flex-direction: column; align-items: stretch; gap: 6px; padding-block: 8px 14px }
+  .wrap { width: calc(100% - 40px) }
+  .bar { flex-direction: column; align-items: stretch; gap: 4px; padding-block: 8px 14px }
   header nav { gap: 22px; font-size: 15px }
-  header .btn { margin-left: auto }
-  header .btn { padding-inline: 12px }
-  .hero, .read, section { padding-block: 38px }
+  header .btn { margin-left: auto; padding-inline: 14px }
+  .band, .close .wrap { padding-block: 68px }
+  .hero .wrap { padding-block: 44px 64px }
+  .top .wrap { padding-block: 40px 44px }
   .lead { font-size: 18px }
-  .actions { gap: 16px; font-size: 15px }
-  .actions .btn { padding-inline: 14px }
+  .actions { gap: 14px 20px }
+  .prop { margin-right: 0 }
   .ledger { --margin: 16px }
-  .ledger li { display: block; padding-inline: 30px 10px }
+  .ledger li { display: block; padding-inline: 32px 12px }
   .ledger li div { padding: 0 }
-  .ledger time { display: block; text-align: left; padding: 0; margin-bottom: 4px }
-  .ledger h2 { padding-left: 30px }
-  .ledger code { font-size: 13px }
-  th, td { padding: 10px 6px }
-  table { font-size: 14px; table-layout: fixed }
+  .ledger time { display: block; text-align: left; padding: 0 }
+  .ledger > p { padding-left: 32px }
+  .panels { margin-top: 32px; gap: 14px }
+  .panels > li { padding: 24px 20px }
+  .show { padding: 16px }
+  .values, .record dl { grid-template-columns: 1fr 1fr }
+  .url { font-size: 14px }
+  .results { padding: 6px 16px }
+  .results table, .results thead, .results tbody, .results tr { display: block }
+  .results thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .results tr { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 6px 14px; padding-block: 16px }
+  .results tr + tr { border-top: var(--line) }
+  .results tbody th, .results tbody td { padding: 0; border: 0; text-align: left }
+  .results tbody th { grid-column: 1 / -1 }
+  .results td::before { content: attr(data-label); display: block; font-size: 13px; color: var(--secondary) }
+  .page table { font-size: 14px; table-layout: fixed }
+  .page th, .page td { padding: 10px 6px }
+  .page table code { font-size: 13px; padding-inline: 2px }
   .triple th:first-child { width: 26% }
   .triple th:last-child { width: 31% }
-  .read section { padding-block: 28px }
 }
 </style>
 <script src="/assets/consent.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header>
+<header class="deep">
   <div class="wrap bar">
     <a class="brand" href="/"><img src="/assets/favicon.svg" width="32" height="32" alt="">TouchJournal</a>
     <nav aria-label="Main"><a href="/docs/getting-started/">Docs</a> <a href="/support/">Support</a> <a href="https://app.touchjournal.com/oauth/install" class="btn">Install in HubSpot</a></nav>
   </div>
 </header>
-<main class="wrap" id="main" tabindex="-1">
-<div class="read">
+<main id="main" tabindex="-1">
+<div class="top deep"><div class="wrap">
 <h1>Privacy policy</h1>
 <p class="updated">Last updated: <time datetime="2026-12-26">December 26, 2026</time></p>
 <p class="lead">This policy covers the TouchJournal app for HubSpot and the website touchjournal.com. Both are operated by Sharoze Iftikhar, who publishes software as RevOpsDev. Contact: <a href="mailto:support@touchjournal.com">support@touchjournal.com</a>.</p>
-<nav class="contents" aria-label="On this page"><ul role="list">
+</div></div>
+<div class="wrap page">
+<nav class="contents" aria-labelledby="on-page"><p id="on-page">On this page</p><ul role="list">
 <li><a href="#data-the-app-stores">Data the app stores</a></li>
 <li><a href="#data-the-app-writes-to-hubspot">Data the app writes to HubSpot</a></li>
 <li><a href="#permissions">Permissions</a></li>
@@ -194,6 +254,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px }
 <li><a href="#your-rights">Your rights</a></li>
 <li><a href="#changes">Changes</a></li>
 </ul></nav>
+<div>
 <section>
 <h2 id="data-the-app-stores">Data the app stores</h2>
 <table><thead><tr><th scope="col">Data</th><th scope="col">Why</th></tr></thead><tbody>
@@ -257,9 +318,9 @@ footer a { display: inline-flex; align-items: center; min-height: 44px }
 <h2 id="changes">Changes</h2>
 <p>When our data practices change, we update this page and its date.</p>
 </section>
-</div>
+</div></div>
 </main>
-<footer>
+<footer class="deep">
   <div class="wrap">
     <div class="foot">
       <p>TouchJournal is made by <a href="https://revopsdev.com">RevOpsDev</a>.</p>
