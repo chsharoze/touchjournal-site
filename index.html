@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TouchJournal: UTM links and touch records for HubSpot</title>
+<meta name="description" content="Approve your UTM values, build campaign links from them, and keep a dated record of every UTM touch on HubSpot contacts and deals.">
+<link rel="canonical" href="https://touchjournal.com/">
+<meta property="og:title" content="TouchJournal: UTM links and touch records for HubSpot">
+<meta property="og:description" content="Approve your UTM values, build campaign links from them, and keep a dated record of every UTM touch on HubSpot contacts and deals.">
+<meta property="og:url" content="https://touchjournal.com/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b6b50">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TouchJournal",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "url": "https://touchjournal.com/",
+  "description": "Approve your UTM values, build campaign links from them, and keep a dated record of every UTM touch on HubSpot contacts and deals.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "RevOpsDev",
+    "url": "https://revopsdev.com"
+  }
+}</script>
+<style>
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("/assets/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/assets/plex-mono.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --ink: #14211d;
+  --secondary: #50605a;
+  --paper: #ffffff;
+  --quiet: #f3f6f5;
+  --rule: #d9e1de;
+  --accent: #0b6b50;
+  --hover: #08543f;
+  --tint: #e4f1ec;
+  --line: 1px solid var(--rule);
+  scroll-padding-block: 20px calc(20px + var(--banner, 0px));
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  padding-bottom: var(--banner, 0px);
+  font: 17px/1.6 "Schibsted Grotesk", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+.wrap { width: min(1080px, 100% - 48px); margin-inline: auto }
+a, button { color: var(--accent); text-underline-offset: .2em }
+a:hover, button:hover { color: var(--hover) }
+button { font: inherit; cursor: pointer; background: none; border: none; padding: 0; min-height: 44px; text-decoration: underline }
+:focus-visible, .consent:focus { outline: 3px solid var(--accent); outline-offset: 4px }
+.skip { position: absolute; left: 12px; top: -100vh; padding: 10px; background: var(--paper); z-index: 2 }
+.skip:focus { top: 10px }
+header { border-bottom: var(--line) }
+.bar, .brand, header nav, .actions, .links, .foot, .choices {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 12px 26px;
+}
+.bar, .foot { justify-content: space-between }
+.bar { padding-block: 18px }
+header a { display: flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--ink) }
+.brand { gap: 10px; font-weight: 700; font-size: 22px; letter-spacing: -.045em }
+header nav, .actions { font-size: 16px; font-weight: 600 }
+[aria-current] { text-decoration: underline; color: var(--accent) }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 10px 19px; border-radius: 7px;
+  text-decoration: none; font-weight: 600; line-height: 1.4;
+  background: var(--accent); color: var(--paper);
+}
+.btn:hover { background: var(--hover); color: var(--paper) }
+h1, h2, h3, p, figure, ul, ol { margin: 0 }
+h1, h2, h3 { text-wrap: balance; line-height: 1.18; letter-spacing: -.035em }
+h1 { font-size: clamp(36px, 4.6vw, 52px); line-height: 1.08; letter-spacing: -.05em; font-weight: 700 }
+h2 { font-size: clamp(27px, 3vw, 34px); margin-bottom: 22px }
+h3 { font-size: 21px; letter-spacing: -.025em; margin-bottom: 9px }
+p + p, ul + p, ol + p, table + p, p + ul, p + ol { margin-top: 16px }
+ul, ol { padding-left: 1.4em }
+li + li { margin-top: 10px }
+li::marker { color: var(--accent) }
+.lead { font-size: 19px; margin-top: 22px; color: var(--secondary) }
+.hero { display: grid; grid-template-columns: 1fr 1.06fr; align-items: center; gap: 5%; padding-block: 76px 68px }
+.actions { margin-top: 30px }
+.actions .btn { padding: 14px 22px }
+.note, figcaption, .updated { font-size: 14px; color: var(--secondary); margin-top: 12px }
+.note a { white-space: nowrap }
+.ledger {
+  border: var(--line); border-radius: 10px; position: relative;
+  box-shadow: 0 6px 18px rgb(20 33 29 / 6%);
+  --margin: 126px;
+}
+.ledger::before { content: ""; position: absolute; inset: 0 auto 0 var(--margin); width: 1px; background: #d98a80 }
+.ledger h2 {
+  margin: 0; padding: 17px 18px 17px calc(var(--margin) + 20px);
+  font-size: 18px; letter-spacing: -.02em; background: var(--quiet); border-radius: 10px 10px 0 0;
+}
+.ledger ol { list-style: none; padding: 0 }
+.ledger li { margin: 0; border-top: var(--line); display: grid; grid-template-columns: var(--margin) 1fr; padding-block: 14px }
+.ledger li div { padding-inline: 20px 12px }
+.ledger time, .ledger code { font: 14px/1.6 "IBM Plex Mono", monospace }
+.ledger time { text-align: center; padding-top: 3px; color: var(--secondary) }
+.ledger code { display: block; color: var(--accent); margin-block: 2px }
+.ledger small { display: block; color: var(--secondary); font-size: 14px }
+figcaption { text-align: left }
+section { border-top: var(--line); padding-block: 56px }
+.features { display: grid; grid-template-columns: 1fr 1fr; column-gap: 6%; list-style: none; padding: 0 }
+.features li { margin: 0; padding-top: 14px }
+.features li:nth-child(n+3) { border-top: var(--line); margin-top: 28px; padding-top: 28px }
+.features p { color: var(--secondary) }
+.read, section > p, section > ul:not(.features) { max-width: 720px }
+.preview { margin: 40px 0 0 }
+.preview img { width: 100%; height: auto; display: block; border: var(--line); border-radius: 8px }
+#requirements + ul li + li { margin-top: 20px }
+.read { padding-block: 64px }
+.read section { padding-block: 36px }
+.read section:first-of-type { margin-top: 40px }
+.read section:last-child { padding-bottom: 0 }
+.read h3:not(:first-child) { margin-top: 30px }
+.contents { margin-top: 30px; background: var(--quiet); padding: 22px 26px; border-radius: 8px }
+.contents ul { list-style: none; padding: 0; columns: 2; column-gap: 24px }
+.contents li { margin: 0; padding: 4px 0; break-inside: avoid }
+.read code { font: inherit; background: var(--tint); padding-inline: 3px }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 16px; margin-top: 24px }
+th, td { padding: 14px 12px; border-bottom: var(--line); vertical-align: top }
+th { background: var(--quiet) }
+td:first-child { width: 52% }
+.triple td:first-child { width: 24% }
+.triple td:last-child { width: 26% }
+footer { border-top: var(--line); background: var(--quiet); color: var(--secondary); font-size: 15px; padding-block: 30px 40px }
+footer .links { gap: 0 20px }
+footer a { display: inline-flex; align-items: center; min-height: 44px }
+.legal { margin-top: 16px; font-size: 14px }
+.consent { position: fixed; inset: auto 0 0; z-index: 1; background: var(--quiet); border-top: var(--line); max-height: 55vh; overflow: auto }
+.consent:focus { outline-offset: -3px }
+.consent .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px 40px; padding-block: 20px; font-size: 15px }
+.choices { gap: 12px; flex-wrap: nowrap }
+.choices button { min-width: 108px; flex: 1 }
+@media (max-width: 1020px) {
+  .hero { grid-template-columns: 1fr; gap: 38px; max-width: 720px; padding-block: 52px }
+}
+@media (max-width: 760px) {
+  .features { display: block }
+  .features li + li { border-top: var(--line); margin-top: 22px; padding-top: 22px }
+  .consent .wrap { display: block; padding-block: 14px; font-size: 14px }
+  .choices { margin-top: 12px }
+  .contents ul { columns: 1 }
+}
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 36px) }
+  .bar { flex-direction: column; align-items: stretch; gap: 6px; padding-block: 8px 14px }
+  header nav { gap: 22px; font-size: 15px }
+  header .btn { margin-left: auto }
+  header .btn { padding-inline: 12px }
+  .hero, .read, section { padding-block: 38px }
+  .lead { font-size: 18px }
+  .actions { gap: 16px; font-size: 15px }
+  .actions .btn { padding-inline: 14px }
+  .ledger { --margin: 16px }
+  .ledger li { display: block; padding-inline: 30px 10px }
+  .ledger li div { padding: 0 }
+  .ledger time { display: block; text-align: left; padding: 0; margin-bottom: 4px }
+  .ledger h2 { padding-left: 30px }
+  .ledger code { font-size: 13px }
+  th, td { padding: 10px 6px }
+  table { font-size: 14px; table-layout: fixed }
+  .triple th:first-child { width: 26% }
+  .triple th:last-child { width: 31% }
+  .read section { padding-block: 28px }
+}
+</style>
+<script src="/assets/consent.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/assets/favicon.svg" width="32" height="32" alt="">TouchJournal</a>
+    <nav aria-label="Main"><a href="/docs/getting-started/">Docs</a> <a href="/support/">Support</a> <a href="https://app.touchjournal.com/oauth/install" class="btn">Install in HubSpot</a></nav>
+  </div>
+</header>
+<main class="wrap" id="main" tabindex="-1">
+<div class="hero">
+<div>
+<h1>Keep every UTM touch on the HubSpot record</h1>
+<p class="lead">The UTM properties on a HubSpot contact hold only the latest values. TouchJournal keeps a dated record of each touch, and makes sure your campaign links and forms capture UTMs in the first place.</p>
+<div class="actions"><a href="https://app.touchjournal.com/oauth/install" class="btn">Install in HubSpot</a> <a href="/docs/getting-started/">Read the setup guide</a></div>
+<p class="note">Needs a HubSpot Enterprise subscription for now. <a href="#requirements">See what you need</a></p></div>
+<figure>
+<div class="ledger"><h2>Touches on one contact</h2>
+<ol role="list">
+<li><time datetime="2026-11-18">18 Nov 2026</time><div><strong>Partner webinar invite</strong><code>partner / email / autumn-webinar</code><small>Form with UTM fields</small></div></li>
+<li><time datetime="2026-11-04">4 Nov 2026</time><div><strong>LinkedIn guide ad</strong><code>linkedin / paid-social / field-guide</code><small>New visit</small></div></li>
+<li><time datetime="2026-10-21">21 Oct 2026</time><div><strong>October newsletter</strong><code>newsletter / email / october-issue</code><small>Form with UTM fields</small></div></li>
+<li><time datetime="2026-10-09">9 Oct 2026</time><div><strong>LinkedIn guide ad</strong><code>linkedin / paid-social / field-guide</code><small>First page visited</small></div></li>
+</ol></div>
+<figcaption>Example data.</figcaption></figure>
+</div>
+<section>
+<h2 id="what-it-does">What it does</h2>
+<ul class="features" role="list">
+<li><h3>Approve the values you use</h3><p>List the source, medium, campaign, term and content values your team may use. Set the rules for lowercase and word separators.</p></li>
+<li><h3>Build links from those values</h3><p>The link builder offers your approved values. If you prefer, campaign names can be typed in and checked against your naming rules. It shows the Original Source to expect in HubSpot, and warns you when a link with the same values exists.</p></li>
+<li><h3>Check your forms</h3><p>See which HubSpot forms capture UTMs and which do not. Where it is safe, add the hidden fields from the app. For other forms, open the form in HubSpot and add them there.</p></li>
+<li><h3>Keep the record</h3><p>When a known contact arrives through a link, TouchJournal saves the date, the values and how they were captured. The record stays when a later visit changes the contact's properties.</p></li>
+</ul>
+<figure class="preview"><img src="/assets/link-builder.jpg" width="1050" height="400" loading="lazy" alt="Campaign link builder with fields for approved UTM values"><figcaption>The link builder inside HubSpot.</figcaption></figure>
+    </section>
+<section>
+<h2 id="see-what-each-link-brought-in">See what each link brought in</h2>
+<p>Every link shows its contacts, its deals and its closed-won revenue. Contacts, companies and deals show the links that touched them, with the first and latest date.</p>
+<p>A deal tied to two links counts in full on each link. TouchJournal records touches. It does not divide revenue between them, and it is not an attribution model.</p>
+</section>
+<section>
+<h2 id="who-it-is-for">Who it is for</h2>
+<p>HubSpot admins and marketing operations teams who share campaign links across people, agencies and channels, and need the values to stay consistent.</p>
+</section>
+<section>
+<h2 id="requirements">Before you install</h2>
+<ul>
+<li><strong>HubSpot Enterprise.</strong> TouchJournal saves links as custom object records, and HubSpot includes custom objects only in Enterprise subscriptions. We are working to support other subscriptions.</li>
+<li><strong>Permission to install apps.</strong> You need to be a super admin, or have permission to connect apps in your HubSpot account.</li>
+<li><strong>A notice from HubSpot.</strong> The app is not listed on the HubSpot Marketplace. HubSpot shows a notice that it has not reviewed the app, and asks you to type "I accept the risk".</li>
+<li><strong>Limited places.</strong> HubSpot limits how many accounts can install an unlisted app.</li>
+</ul>
+<div class="actions"><a href="https://app.touchjournal.com/oauth/install" class="btn">Install in HubSpot</a> <a href="/support/">Ask a question first</a></div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <p>TouchJournal is made by <a href="https://revopsdev.com">RevOpsDev</a>.</p>
+      <nav class="links" aria-label="Footer">
+        <a href="/docs/getting-started/">Getting started</a> <a href="/support/">Support</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a>
+        <button type="button" data-cookie-settings hidden>Cookie settings</button>
+      </nav>
+    </div>
+    <p class="legal">HubSpot is a trademark of HubSpot, Inc. TouchJournal is an independent app and is not listed on the HubSpot Marketplace.</p>
+  </div>
+</footer>
+</body>
+</html>
