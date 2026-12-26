@@ -248,6 +248,7 @@ footer nav a { display: inline-flex; align-items: center; min-height: 44px }
 <li><a href="#data-the-app-writes-to-hubspot">Data the app writes to HubSpot</a></li>
 <li><a href="#permissions">Permissions</a></li>
 <li><a href="#where-data-is-stored">Where data is stored</a></li>
+<li><a href="#emails-from-the-app">Emails from the app</a></li>
 <li><a href="#who-receives-data">Who receives data</a></li>
 <li><a href="#how-long-we-keep-it">How long we keep it</a></li>
 <li><a href="#website">This website</a></li>
@@ -265,11 +266,12 @@ footer nav a { display: inline-flex; align-items: center; min-height: 44px }
 <tr><td>Touches: the contact's HubSpot record ID, date, UTM values, HubSpot traffic source values, page address, form ID, and how the touch was captured</td><td>To keep the record of touches</td></tr>
 <tr><td>Which contacts, companies and deals belong to which link, with deal amounts and whether the deal is closed won</td><td>To show contacts, deals and revenue for each link</td></tr>
 <tr><td>A copy of a form as it was before TouchJournal added fields to it</td><td>To restore the form if the change goes wrong</td></tr>
-<tr><td>Notices about problems in your account, which can include a form or property name, and the HubSpot user ID of the person who dismissed one</td><td>To tell you what needs attention</td></tr>
+<tr><td>Notices about problems in your account, which can include a form, property or link name, and the HubSpot user ID of the person who dismissed one</td><td>To tell you what needs attention</td></tr>
+<tr><td>The email address of the person who installed the app, and emails to them that are waiting to be sent</td><td>To tell them about problems the app cannot solve by itself. The address is encrypted in our database</td></tr>
 <tr><td>Technical records, such as event IDs, the ID of the Governed Link object, and work waiting to be done</td><td>To process each HubSpot event once, and to retry after an error</td></tr>
 </tbody></table>
 <p>For page addresses, the app stores only the site, the path and the five UTM values. It removes everything else after the question mark.</p>
-<p>The app does not ask HubSpot for the names, email addresses or phone numbers of your contacts, and does not store them as fields. When someone uses the app, HubSpot sends us their HubSpot user ID and email address with each request. We do not store that email address. A page address, form copy or UTM value could contain personal data if you put it there. Please do not put personal data in UTM values.</p>
+<p>The app does not ask HubSpot for the names, email addresses or phone numbers of your contacts, and does not store them as fields. When someone uses the app, HubSpot sends us their HubSpot user ID and email address with each request. The app does not store the email address from these requests. The only email address it stores is that of the person who installed the app. It reads that address from HubSpot after the install. A page address, form copy or UTM value could contain personal data if you put it there. Please do not put personal data in UTM values.</p>
 </section>
 <section>
 <h2 id="data-the-app-writes-to-hubspot">Data the app writes to HubSpot</h2>
@@ -294,12 +296,16 @@ footer nav a { display: inline-flex; align-items: center; min-height: 44px }
 <p>The app runs on a server hosted by Hetzner in Nuremberg, Germany. Data travels between HubSpot, your browser and our server over encrypted connections (HTTPS).</p>
 </section>
 <section>
+<h2 id="emails-from-the-app">Emails from the app</h2>
+<p>When the app finds a problem that it cannot solve by itself, it emails the person who installed it. The emails come from notifications@touchjournal.com, at most one per hour for each HubSpot account. They contain no advertising and no tracking pixels. Please send questions to <a href="mailto:support@touchjournal.com">support@touchjournal.com</a>, because we may not read replies to notifications@touchjournal.com.</p>
+</section>
+<section>
 <h2 id="who-receives-data">Who receives data</h2>
-<p>We do not sell your data. Hetzner hosts our server. HubSpot sends data to the app and receives the data listed above. The app has no analytics or advertising tools.</p>
+<p>We do not sell your data. Hetzner hosts our server. Resend, an email service in the United States, sends the app's emails. It receives the email address and the text of the email, which includes your HubSpot account ID and can include the name of a form, contact property or link. HubSpot sends data to the app and receives the data listed above. The app has no analytics or advertising tools.</p>
 </section>
 <section>
 <h2 id="how-long-we-keep-it">How long we keep it</h2>
-<p>We keep an account's data while the app is installed. After you uninstall, we delete it from our server. You can also ask for deletion at any time: email <a href="mailto:support@touchjournal.com">support@touchjournal.com</a> with your HubSpot account ID.</p>
+<p>We keep an account's data while the app is installed. After you uninstall, we delete it from our server, with the stored email address and any email that is waiting to be sent. You can also ask for deletion at any time: email <a href="mailto:support@touchjournal.com">support@touchjournal.com</a> with your HubSpot account ID.</p>
 <p>Backup copies can hold deleted data for a time after that. After a deletion we may keep a record that shows the account ID and the uninstall and deletion dates.</p>
 </section>
 <section>
