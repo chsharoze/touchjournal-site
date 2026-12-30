@@ -244,7 +244,7 @@ footer nav a { display: inline-flex; align-items: center; min-height: 44px }
 <main id="main" tabindex="-1">
 <div class="top deep"><div class="wrap">
 <h1>Privacy policy</h1>
-<p class="updated">Last updated: <time datetime="2026-12-30">December 30, 2026</time></p>
+<p class="updated">Last updated: <time datetime="2026-12-31">December 31, 2026</time></p>
 <p class="lead">This policy covers the TouchJournal app for HubSpot and the website touchjournal.com. Both are operated by Sharoze Iftikhar, who publishes software as RevOpsDev. Contact: <a href="mailto:support@touchjournal.com">support@touchjournal.com</a>.</p>
 </div></div>
 <div class="wrap page">
@@ -280,7 +280,7 @@ footer nav a { display: inline-flex; align-items: center; min-height: 44px }
 </section>
 <section>
 <h2 id="data-the-app-writes-to-hubspot">Data the app writes to HubSpot</h2>
-<p>The app creates a custom object named Governed Link and missing UTM contact properties, adds hidden fields to a form when you ask it to, creates and updates link records, and associates contacts, companies and deals with them. This data is in your HubSpot account, under your control. It stays there after an uninstall until you delete it.</p>
+<p>The app creates missing UTM contact properties, adds hidden fields to a form when you ask it to, creates and updates link records, and associates contacts, companies and deals with them. HubSpot shows the link records as TouchJournal Governed Links. After an uninstall, the contact properties and form fields stay in your account until you delete them. Save a copy of any link data you need before you uninstall.</p>
 </section>
 <section>
 <h2 id="permissions">Permissions</h2>
@@ -292,8 +292,9 @@ footer nav a { display: inline-flex; align-items: center; min-height: 44px }
 <tr><td><code>crm.<wbr>objects.<wbr>deals.<wbr>read</code></td><td>Read deal amounts, stages and close dates</td></tr>
 <tr><td><code>crm.<wbr>schemas.<wbr>contacts.<wbr>write</code></td><td>Create missing UTM contact properties</td></tr>
 <tr><td><code>forms</code></td><td>Check your forms, and add hidden UTM fields when you ask</td></tr>
-<tr><td><code>crm.<wbr>objects.<wbr>custom.<wbr>read</code>, <code>crm.<wbr>objects.<wbr>custom.<wbr>write</code>, <code>crm.<wbr>schemas.<wbr>custom.<wbr>read</code></td><td>Read and write link records</td></tr>
-<tr><td><code>crm.<wbr>schemas.<wbr>custom.<wbr>write</code></td><td>Create the Governed Link object that holds your link records</td></tr>
+<tr><td><code>crm.<wbr>app.<wbr>schemas.<wbr>a68673715_governed_link.<wbr>read</code></td><td>Find the TouchJournal Governed Link object in your account</td></tr>
+<tr><td><code>crm.<wbr>app.<wbr>objects.<wbr>a68673715_governed_link.<wbr>view</code>, <code>crm.<wbr>app.<wbr>objects.<wbr>a68673715_governed_link.<wbr>create</code>, <code>crm.<wbr>app.<wbr>objects.<wbr>a68673715_governed_link.<wbr>edit</code></td><td>Read, create and update link records</td></tr>
+<tr><td><code>crm.<wbr>objects.<wbr>custom.<wbr>read</code>, <code>crm.<wbr>objects.<wbr>custom.<wbr>write</code>, <code>crm.<wbr>schemas.<wbr>custom.<wbr>read</code>, <code>crm.<wbr>schemas.<wbr>custom.<wbr>write</code></td><td>Used for accounts that installed the app before December 30, 2026. Their link records are in a custom object.</td></tr>
 </tbody></table>
 </section>
 <section>
