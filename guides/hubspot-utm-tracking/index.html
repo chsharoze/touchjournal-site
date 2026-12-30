@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HubSpot UTM Tracking: How to Keep a History of UTM Values</title>
+<meta name="description" content="HubSpot UTM properties hold only the latest values. See when they change, why they go missing, and three ways to keep a history.">
+<link rel="canonical" href="https://touchjournal.com/guides/hubspot-utm-tracking/">
+<meta property="og:title" content="HubSpot UTM Tracking: How to Keep a History of UTM Values">
+<meta property="og:description" content="HubSpot UTM properties hold only the latest values. See when they change, why they go missing, and three ways to keep a history.">
+<meta property="og:url" content="https://touchjournal.com/guides/hubspot-utm-tracking/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://touchjournal.com/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TouchJournal: Keep every UTM touch on the HubSpot record, with an example list of four dated touches">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#09201a">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "HubSpot UTM Tracking: How to Keep a History of UTM Values",
+  "description": "HubSpot UTM properties hold only the latest values. See when they change, why they go missing, and three ways to keep a history.",
+  "url": "https://touchjournal.com/guides/hubspot-utm-tracking/",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "image": "https://touchjournal.com/assets/social.png",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://revopsdev.com/#organization",
+    "name": "RevOpsDev",
+    "url": "https://revopsdev.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://revopsdev.com/#organization",
+    "name": "RevOpsDev",
+    "url": "https://revopsdev.com"
+  }
+}</script>
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url("/assets/schibsted-grotesk.woff2") format("woff2"); font-weight: 400 800; font-display: swap }
+@font-face { font-family: "DM Serif Display"; src: url("/assets/dm-serif-regular.woff2") format("woff2"); font-display: swap }
+@font-face { font-family: "DM Serif Display"; src: url("/assets/dm-serif-italic.woff2") format("woff2"); font-style: italic; font-display: swap }
+@font-face { font-family: "IBM Plex Mono"; src: url("/assets/plex-mono.woff2") format("woff2"); font-display: swap }
+:root {
+  --ink: #14211d; --secondary: #50605a; --paper: #fff; --quiet: #f1f5f3; --rule: #d9e1de;
+  --accent: #0b6b50; --hover: #08543f; --tint: #dff0e8;
+  --deep: #09201a; --deep-2: #12352b; --deep-rule: #24483d; --on-deep: #eff7f3; --soft: #abc4ba; --mint: #82e2b8;
+  --serif: "DM Serif Display", Georgia, serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --line: 1px solid var(--rule);
+  scroll-padding-block: 24px calc(24px + var(--banner, 0px));
+}
+* { box-sizing: border-box }
+body { margin: 0; padding-bottom: var(--banner, 0px); font: 17px/1.6 "Schibsted Grotesk", system-ui, sans-serif; color: var(--ink); background: var(--paper); overflow-wrap: anywhere }
+.wrap { width: min(1160px, 100% - 56px); margin-inline: auto }
+a, button { color: var(--accent); text-underline-offset: .2em }
+a:hover, button:hover { color: var(--hover) }
+button { font: inherit; cursor: pointer; background: none; border: 0; padding: 0; min-height: 44px; text-decoration: underline }
+:focus-visible, .consent:focus { outline: 3px solid var(--accent); outline-offset: 4px }
+.deep { background: var(--deep); color: var(--on-deep) }
+.deep a, .deep button { color: var(--on-deep) }
+.deep a:hover, .deep button:hover { color: var(--mint) }
+.deep :focus-visible { outline-color: var(--mint) }
+.skip { position: absolute; left: 12px; top: -100vh; padding: 10px; background: var(--paper); z-index: 2 }
+.skip:focus { top: 10px }
+h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0 }
+h1, h2 { font-family: var(--serif); font-weight: 400; text-wrap: balance; letter-spacing: -.012em }
+h1 { font-size: clamp(42px, 5.9vw, 76px); line-height: 1.03 }
+h1 em { color: var(--mint) }
+h2 { font-size: clamp(32px, 3.9vw, 48px); line-height: 1.1 }
+h3 { font-size: 22px; line-height: 1.25; letter-spacing: -.02em; font-weight: 650 }
+p + p, ul + p, ol + p, table + p, p + ul, p + ol { margin-top: 16px }
+ul, ol { padding-left: 1.4em }
+li + li { margin-top: 10px }
+li::marker { color: var(--accent) }
+.bar, .brand, header nav, .actions, .links, .foot, .choices { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 28px }
+.bar, .foot { justify-content: space-between }
+.bar { padding-block: 18px }
+header a { display: flex; align-items: center; min-height: 44px; text-decoration: none }
+.brand { gap: 11px; font-weight: 700; font-size: 21px; letter-spacing: -.035em }
+header nav, .actions { font-size: 16px; font-weight: 600 }
+header [aria-current] { color: var(--mint) }
+.btn, .deep .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 650; line-height: 1.4; background: var(--accent); color: var(--paper) }
+.btn:hover { background: var(--hover); color: var(--paper) }
+.deep .btn { background: var(--mint); color: var(--deep) }
+.deep .btn:hover { background: #b3f0d4; color: var(--deep) }
+.actions .btn { padding: 15px 26px }
+.lead { font-size: 20px; line-height: 1.55; max-width: 38em }
+.deep .lead, .deep .note, .deep figcaption, .deep .updated { color: var(--soft) }
+.note, figcaption, .updated { font-size: 14px; color: var(--secondary); margin-top: 14px }
+
+/* Home hero: a property that is overwritten, and a journal that is not */
+.hero { background: radial-gradient(52% 58% at 84% 62%, #1c5b47 0, transparent 100%) var(--deep) }
+.hero .wrap { display: grid; grid-template-columns: 1.04fr 1fr; align-items: center; gap: 72px; padding-block: 76px 96px }
+.hero .lead { margin-top: 26px }
+.hero .actions { margin-top: 34px }
+.hero .note a { white-space: nowrap }
+.prop { border: 1px solid var(--deep-rule); background: rgb(9 32 26 / 72%); border-radius: 12px; padding: 16px 20px 18px; margin-right: 56px }
+.prop p { font-size: 15px; font-weight: 600 }
+.prop p span { font-weight: 400; color: var(--soft) }
+.prop dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 18px; margin-top: 10px; font: 14px/1.6 var(--mono) }
+.prop dt { color: var(--soft) }
+.prop dd { color: var(--mint); overflow: hidden }
+.prop dd span { display: inline-block }
+.ledger { position: relative; background: var(--paper); color: var(--ink); border-radius: 12px; margin: 16px 0 0 0; box-shadow: 0 28px 60px rgb(0 0 0 / 34%); --margin: 124px }
+.ledger::before { content: ""; position: absolute; inset: 0 auto 0 var(--margin); width: 1px; background: #d98a80 }
+.ledger > p { padding: 15px 18px 14px calc(var(--margin) + 20px); font-size: 15px; font-weight: 600 }
+.ledger > p span { font-weight: 400; color: var(--secondary) }
+.ledger ol { list-style: none; padding: 0; margin: 0 }
+.ledger li { margin: 0; border-top: var(--line); display: grid; grid-template-columns: var(--margin) 1fr; padding-block: 12px }
+.ledger li div { padding-inline: 20px 12px }
+.ledger time, .ledger code { font: 14px/1.6 var(--mono) }
+.ledger time { text-align: center; padding-top: 3px; color: var(--secondary) }
+.ledger code { display: block; color: var(--accent) }
+.ledger small { display: block; color: var(--secondary); font-size: 14px }
+.pre .ledger li, .pre .prop dl { opacity: 0 }
+
+.band { padding-block: 104px }
+.band.quiet { background: var(--quiet) }
+.panels { list-style: none; padding: 0; margin-top: 48px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px }
+.panels > li { margin: 0; border-radius: 16px; background: var(--quiet); padding: 34px; grid-column: span 5; display: flex; flex-direction: column; gap: 30px; justify-content: space-between }
+.panels > li:nth-child(4n+2), .panels > li:nth-child(4n+3) { grid-column: span 7 }
+.panels > li.deep { background: var(--deep) }
+.panels h3 + p { margin-top: 10px; color: var(--secondary); max-width: 34em }
+.panels .deep h3 + p { color: var(--soft) }
+.show { background: var(--paper); border-radius: 10px; padding: 18px 20px; font-size: 15px; line-height: 1.5 }
+.show ul { list-style: none; padding: 0 }
+.values { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 6px 20px }
+.values b, .values li { display: block }
+.values li { margin: 6px 0 0; font: 14px/1.7 var(--mono); color: var(--accent) }
+.values .off { color: var(--secondary); text-decoration: line-through }
+.url { background: var(--deep-2); font: 15px/1.9 var(--mono); color: var(--soft) }
+.url span { display: block }
+.url b { font-weight: 400; color: var(--mint) }
+.url p { border-top: 1px solid var(--deep-rule); margin-top: 12px; padding-top: 10px; font: 15px/1.5 "Schibsted Grotesk", sans-serif }
+.url p b { color: var(--on-deep); font-weight: 600 }
+.forms li { margin: 0; display: flex; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap; padding-block: 9px }
+.forms li + li { border-top: var(--line) }
+.forms span { color: var(--secondary) }
+.forms .ok { color: var(--accent); font-weight: 600 }
+.record dl { margin-top: 14px; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 14px 24px }
+.record p { font-weight: 650 }
+.record p code { display: block; font: 14px/1.6 var(--mono); color: var(--accent) }
+.record dt { color: var(--secondary); font-size: 14px }
+.record dd { font-weight: 600 }
+.shot { margin-top: 20px }
+.shot img { width: 100%; height: auto; display: block; border: var(--line); border-radius: 16px }
+
+.split { display: grid; grid-template-columns: 5fr 7.4fr; gap: 64px; align-items: start }
+.split h2 + p { margin-top: 22px }
+.results { background: var(--paper); border-radius: 14px; padding: 10px 26px }
+.results table { margin: 0; font-size: 16px }
+.results th, .results td { background: none; padding: 18px 10px; width: auto }
+.results tr:last-child td, .results tr:last-child th { border: 0 }
+.results tbody th { font-weight: 600; padding-left: 0 }
+.results tbody code { display: block; white-space: nowrap; font: 13.5px/1.6 var(--mono); color: var(--accent); font-weight: 400 }
+.results thead th { font-size: 14px; color: var(--secondary); font-weight: 400 }
+.results thead th:first-child { padding-left: 0 }
+.results th:not(:first-child), .results td { text-align: right; white-space: nowrap }
+.who { font: 400 clamp(27px, 3.1vw, 39px)/1.28 var(--serif); max-width: 24em; text-wrap: pretty }
+.band.for { padding-bottom: 0 }
+.for h2 { font: 650 22px/1.25 "Schibsted Grotesk", sans-serif; letter-spacing: -.02em; color: var(--accent); margin-bottom: 14px }
+.needs { list-style: none; padding: 0 }
+.needs li { margin: 0; padding-block: 20px; border-top: var(--line) }
+.needs li:last-child { border-bottom: var(--line) }
+.needs strong { display: block; font-size: 19px; letter-spacing: -.015em }
+.close { background: radial-gradient(50% 130% at 88% 100%, #1c5b47 0, transparent 70%) var(--deep) }
+.close .wrap { padding-block: 92px }
+.close .actions { margin-top: 30px }
+
+/* Text pages */
+.top { background: radial-gradient(45% 150% at 92% 100%, #174c3b 0, transparent 70%) var(--deep) }
+.top .wrap { padding-block: 64px 68px }
+.top h1 { font-size: clamp(42px, 5.2vw, 64px) }
+.top .lead { margin-top: 18px }
+.top .actions { margin-top: 26px }
+.page { display: grid; grid-template-columns: minmax(0, 720px) 1fr; gap: 96px; padding-block: 24px 88px }
+.page section { padding-block: 44px }
+.page section + section { border-top: var(--line) }
+.page h2 { font-size: clamp(28px, 2.9vw, 36px); margin-bottom: 18px }
+.page h3 { font-size: 20px; margin: 30px 0 8px }
+.page h2 + h3 { margin-top: 0 }
+.page code { font: 15px/1.6 var(--mono); background: var(--tint); border-radius: 3px; padding-inline: 4px }
+.page .shot { margin-top: 26px }
+.page .shot img { border-radius: 10px }
+.contents { order: 2; align-self: start; position: sticky; top: 0; padding-top: 48px; font-size: 16px }
+.contents p { font-weight: 650 }
+.contents ul { list-style: none; padding: 0; margin-top: 10px; border-left: 1px solid #d98a80 }
+.contents li { margin: 0 }
+.contents a { display: block; padding: 5px 0 5px 18px; text-decoration: none; color: var(--secondary) }
+.contents a:hover { color: var(--accent); text-decoration: underline }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 16px; margin-top: 24px }
+th, td { padding: 14px 12px; border-bottom: var(--line); vertical-align: top }
+th { background: var(--quiet) }
+td:first-child { width: 52% }
+.triple td:first-child { width: 24% }
+.triple td:last-child { width: 26% }
+
+footer { font-size: 15px; padding-block: 34px 44px; border-top: 1px solid var(--deep-rule) }
+footer .links { gap: 0 22px }
+footer nav a { display: inline-flex; align-items: center; min-height: 44px }
+.legal { margin-top: 16px; font-size: 14px; color: var(--soft) }
+.consent { position: fixed; inset: auto 0 0; z-index: 1; background: var(--paper); border-top: var(--line); box-shadow: 0 -10px 30px rgb(9 32 26 / 14%); max-height: 55vh; overflow: auto }
+.consent:focus { outline-offset: -3px }
+.consent .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px 40px; padding-block: 20px; font-size: 15px }
+.choices { gap: 12px; flex-wrap: nowrap }
+.choices button { min-width: 108px; flex: 1 }
+@media (max-width: 1020px) {
+  .hero .wrap, .split { grid-template-columns: 1fr; gap: 48px }
+  .panels > li:nth-child(n) { grid-column: 1 / -1 }
+  .page { grid-template-columns: minmax(0, 720px); gap: 0 }
+  .contents { order: 0; position: static; padding-top: 28px }
+}
+@media (max-width: 760px) {
+  .consent .wrap { display: block; padding-block: 14px; font-size: 14px }
+  .choices { margin-top: 12px }
+}
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 40px) }
+  .bar { flex-direction: column; align-items: stretch; gap: 4px; padding-block: 8px 14px }
+  header nav { gap: 22px; font-size: 15px }
+  header .btn { margin-left: auto; padding-inline: 14px }
+  .band, .close .wrap { padding-block: 68px }
+  .hero .wrap { padding-block: 44px 64px }
+  .top .wrap { padding-block: 40px 44px }
+  .lead { font-size: 18px }
+  .actions { gap: 14px 20px }
+  .prop { margin-right: 0 }
+  .ledger { --margin: 16px }
+  .ledger li { display: block; padding-inline: 32px 12px }
+  .ledger li div { padding: 0 }
+  .ledger time { display: block; text-align: left; padding: 0 }
+  .ledger > p { padding-left: 32px }
+  .panels { margin-top: 32px; gap: 14px }
+  .panels > li { padding: 24px 20px }
+  .show { padding: 16px }
+  .values, .record dl { grid-template-columns: 1fr 1fr }
+  .url { font-size: 14px }
+  .results { padding: 6px 16px }
+  .results table, .results thead, .results tbody, .results tr { display: block }
+  .results thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .results tr { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 6px 14px; padding-block: 16px }
+  .results tr + tr { border-top: var(--line) }
+  .results tbody th, .results tbody td { padding: 0; border: 0; text-align: left }
+  .results tbody th { grid-column: 1 / -1 }
+  .results td::before { content: attr(data-label); display: block; font-size: 13px; color: var(--secondary) }
+  .page table { font-size: 14px; table-layout: fixed }
+  .page th, .page td { padding: 10px 6px }
+  .page table code { font-size: 13px; padding-inline: 2px }
+  .triple th:first-child { width: 26% }
+  .triple th:last-child { width: 31% }
+}
+</style>
+<script src="/assets/consent.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="deep">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/assets/favicon.svg" width="32" height="32" alt="">TouchJournal</a>
+    <nav aria-label="Main"><a href="/docs/getting-started/">Docs</a> <a href="/support/">Support</a> <a href="https://app.touchjournal.com/oauth/install" class="btn">Install in HubSpot</a></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="top deep"><div class="wrap">
+<h1>HubSpot UTM tracking: how to keep a history</h1>
+<p class="lead">A UTM property on a HubSpot contact holds one value at a time. When the contact comes back through a new campaign and sends a form, the new values replace the old ones. This guide shows when that happens and how to keep the earlier values.</p>
+</div></div>
+<div class="wrap page">
+<nav class="contents" aria-labelledby="on-page"><p id="on-page">On this page</p><ul role="list">
+<li><a href="#what-happens">What happens to UTM values in HubSpot</a></li>
+<li><a href="#why-values-go-missing">Why UTM values go missing</a></li>
+<li><a href="#first-and-latest">Option 1: Keep the first and latest values with a workflow</a></li>
+<li><a href="#property-history">Option 2: Read the property history</a></li>
+<li><a href="#one-record-per-touch">Option 3: Save each touch as its own record</a></li>
+<li><a href="#which-option-fits">Which option fits</a></li>
+<li><a href="#how-touchjournal-does-it">How TouchJournal does it</a></li>
+</ul></nav>
+<div>
+<section>
+<h2 id="what-happens">What happens to UTM values in HubSpot</h2>
+<p>HubSpot can save UTM values when your form has hidden fields for <code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_term</code> and <code>utm_content</code>. If you do not have these contact properties, create them first as single-line text. Then add them to your form as hidden fields. We tested what happens next with HubSpot forms in December 2026.</p>
+<table><thead><tr><th scope="col">What the contact does</th><th scope="col">What happens to the UTM properties</th></tr></thead><tbody>
+<tr><td>Opens a page with UTM values and sends the form on that page</td><td>The values are saved</td></tr>
+<tr><td>Comes back through a new campaign link and sends a form</td><td>The new values replace the old ones</td></tr>
+<tr><td>Sends a form again with the same values</td><td>Nothing changes</td></tr>
+<tr><td>Lands on a page with UTM values, then sends a form on another page</td><td>The hidden fields are empty</td></tr>
+<tr><td>Comes back without UTM values and sends a form</td><td>The hidden fields can be filled with the contact's old values</td></tr>
+</tbody></table>
+<p>The last row is easy to miss. HubSpot can fill in fields for returning visitors, and we saw it do this with hidden UTM fields too. The new submission then carries the old campaign, although the contact did not come from it.</p>
+</section>
+<section>
+<h2 id="why-values-go-missing">Why UTM values go missing</h2>
+<ul>
+<li><strong>The form is on another page.</strong> The UTM values are in the address of the first page only. When the visitor moves on, the form cannot see them.</li>
+<li><strong>The form has no hidden UTM fields.</strong> HubSpot has nowhere to put the values.</li>
+<li><strong>The domain is not listed in HubSpot.</strong> In our test, a form on a domain that was not listed created no contact in the first four minutes. The contact appeared right after we added the domain.</li>
+</ul>
+<p>HubSpot also records the first page a contact visited. In our test, that address still had all the UTM values, even when the form fields were empty.</p>
+</section>
+<section>
+<h2 id="first-and-latest">Option 1: Keep the first and latest values with a workflow</h2>
+<p>Contact workflows need a Professional or Enterprise subscription.</p>
+<ol>
+<li>Create five contact properties for the first values, such as "UTM source, first". Use single-line text.</li>
+<li>Do not add these properties to your forms.</li>
+<li>Create a contact workflow that starts when <code>utm_source</code> has a value.</li>
+<li>Add five actions. Each one copies a UTM property to its "first" property.</li>
+<li>Keep re-enrollment off, so that the workflow runs once for each contact.</li>
+<li>Test it in a private browser window with a new email address. Send a form twice, with different UTM values each time.</li>
+</ol>
+<p>The normal properties now show the latest values, and the new ones keep the first. To include contacts you already have, enroll them when you turn the workflow on. It can only copy the values they have today, and those may not be the first.</p>
+<p><strong>What you lose:</strong> everything between the first and the latest campaign.</p>
+</section>
+<section>
+<h2 id="property-history">Option 2: Read the property history</h2>
+<p>HubSpot keeps a history of changes for each property. Open the history of <code>utm_campaign</code> on a contact to see the earlier values it still holds, with the date and where each one came from.</p>
+<p>This works when you need to check one contact. It is harder for many contacts:</p>
+<ul>
+<li>Each property has its own history. To see one campaign touch, you match five histories by time.</li>
+<li>A value that stays the same gets no new entry. If a contact returns with a new campaign and the same medium, the medium shows no change.</li>
+</ul>
+</section>
+<section>
+<h2 id="one-record-per-touch">Option 3: Save each touch as its own record</h2>
+<p>To keep the touches in between, store each one separately, with its date and its five values. In HubSpot, you can do this with a custom object. Custom objects need an Enterprise subscription. You then need a workflow or an integration that creates a record when a form saves new values, and connects it to the contact.</p>
+<p>A touch that changes no UTM value, or whose form fields are empty, gets no record this way.</p>
+</section>
+<section>
+<h2 id="which-option-fits">Which option fits</h2>
+<table class="triple"><thead><tr><th scope="col">Option</th><th scope="col">What it keeps</th><th scope="col">What it needs</th></tr></thead><tbody>
+<tr><td>Workflow</td><td>The first and the latest values. Nothing in between.</td><td>Professional or Enterprise, and five more properties</td></tr>
+<tr><td>Property history</td><td>The earlier values HubSpot still holds, one contact and one property at a time</td><td>No setup</td></tr>
+<tr><td>One record per touch</td><td>Each new set of values that a form saves, with its date, from the day you start</td><td>Enterprise, and something that creates the records</td></tr>
+</tbody></table>
+<p>If you only compare the first and latest campaign, use the workflow. If you need to see which campaigns touched a contact along the way, save each touch.</p>
+</section>
+<section>
+<h2 id="how-touchjournal-does-it">How TouchJournal does it</h2>
+<p>TouchJournal is a HubSpot app that keeps a dated record of UTM touches on contacts HubSpot knows. It saves the values, the date and how they were captured. When the values match a link you built in TouchJournal, it connects the touch to that link. The record stays when the contact's properties change. It starts when you install the app, so it cannot rebuild your full history.</p>
+<p>It needs a HubSpot Enterprise subscription for now. See <a href="/docs/getting-started/#how-touches-are-recorded">how touches are recorded</a>, or read the <a href="/docs/getting-started/">setup guide</a>.</p>
+</section>
+</div></div>
+</main>
+<footer class="deep">
+  <div class="wrap">
+    <div class="foot">
+      <p>TouchJournal is made by <a href="https://revopsdev.com">RevOpsDev</a>.</p>
+      <nav class="links" aria-label="Footer">
+        <a href="/docs/getting-started/">Getting started</a> <a href="/guides/hubspot-utm-tracking/">UTM history guide</a> <a href="/support/">Support</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a>
+        <button type="button" data-cookie-settings hidden>Cookie settings</button>
+      </nav>
+    </div>
+    <p class="legal">HubSpot is a trademark of HubSpot, Inc. TouchJournal is an independent app and is not listed on the HubSpot Marketplace.</p>
+  </div>
+</footer>
+</body>
+</html>
